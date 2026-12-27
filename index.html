@@ -56,7 +56,7 @@ section{padding:76px 22px 0}.row,.row:nth-child(even){grid-template-columns:1fr;
 <section class="gods"><h2 data-t="gh"></h2><p data-t="gp"></p><div class="gg"></div></section>
 <section><div class="more"></div></section>
 <section class="end"><h2 data-t="eh"></h2><div class="get"><span class="b"></span></div></section></main>
-<footer><nav class="docs"><a data-t="pv" href="privacy.html"></a><a data-t="rf" href="refund.html"></a><a data-t="dl" href="delete.html"></a></nav><p><span data-t="ct"></span> <a class="mail" href="mailto:jungames0519@gmail.com">jungames0519@gmail.com</a></p><small data-t="pay"></small><small>© AraGames</small></footer>
+<footer id="contact"><nav class="docs"><a data-t="pv" href="privacy.html"></a><a data-t="rf" href="refund.html"></a><a data-t="dl" href="delete.html"></a></nav><p><span data-t="ct"></span> <a class="mail" href="mailto:jungames0519@gmail.com">jungames0519@gmail.com</a></p><small data-t="pay"></small><small>© AraGames</small></footer>
 <script>
 const PLAY=false; // 구글 플레이 스토어 주소가 열리면 true = 누르면 열리는 금색 버튼 (12-27 지금은 404 라서 회색 '출시 예정')
 const T={
@@ -93,5 +93,5 @@ $('.more').innerHTML=t.m.map(x=>`<div><img class="ph" loading="lazy" width="660"
 $$('.b').forEach(e=>e.innerHTML=`<a class="btn" href="https://apps.apple.com/app/id6483863042">App Store</a>`+(PLAY?`<a class="btn" href="https://play.google.com/store/apps/details?id=com.aragames.guardianofplanet&hl=${l}">Google Play</a>`:`<span class="btn off">Google Play<small>${t.soon}</small></span>`));
 $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));$$('.docs a').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+'?l='+l)}
 $$('.lang button').forEach(b=>b.onclick=()=>{set(b.dataset.l);history.replaceState(0,'','?l='+b.dataset.l)});
-const q=new URLSearchParams(location.search).get('l'),n=(navigator.language||'').slice(0,2);set(T[q]?q:T[n]?n:'en');
+const q=new URLSearchParams(location.search).get('l'),n=(navigator.language||'').slice(0,2);set(T[q]?q:T[n]?n:'en');if(location.hash=='#contact')addEventListener('load',()=>document.getElementById('contact').scrollIntoView());
 </script></body></html>
