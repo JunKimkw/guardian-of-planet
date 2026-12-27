@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우주 수호자: 신들과의 전쟁</title>
+<meta name="description" content="어둠에 물든 14명의 신에게 맞서는 우주 슈팅 RPG">
+<meta property="og:title" content="우주 수호자: 신들과의 전쟁"><meta property="og:description" content="어둠에 물든 14명의 신에게 맞서는 우주 슈팅 RPG"><meta property="og:image" content="img/og_ko.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--bg:#04061c;--gold:#ffd77a;--dim:#b9c2e6;--line:rgba(255,205,120,.38)}
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:#fff;font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Hiragino Sans","Malgun Gothic","Yu Gothic UI",system-ui,sans-serif;word-break:keep-all;overflow-x:hidden}
+html[lang=ja] body{font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;word-break:normal}
+img{display:block;max-width:100%}a{color:inherit}
+.lang{position:absolute;z-index:3;top:18px;right:20px;display:flex;gap:4px}
+.lang button{font:600 14px/1 inherit;font-family:inherit;color:#dfe5ff;background:rgba(4,6,28,.55);border:0;border-radius:8px;padding:11px 13px;cursor:pointer}
+.lang button[aria-pressed=true]{color:#1c1200;background:var(--gold)}
+:focus-visible{outline:3px solid #6fb6ff;outline-offset:3px}
+.hero{position:relative;height:min(100svh,66.6vw);min-height:640px;overflow:hidden;text-align:center;background:var(--bg)}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--bg))}
+.logo{position:absolute;z-index:2;left:50%;top:9%;width:min(33vw,520px);transform:translateX(-50%)}
+.ship{position:absolute;z-index:1;left:50%;bottom:4%;height:44%;transform:translateX(-50%);animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(-50%,-12px)}}
+.get{position:relative;z-index:2;text-align:center;padding:0 24px}
+.get p{font-size:clamp(19px,2.1vw,25px);line-height:1.6;max-width:30em;margin:0 auto 26px;text-wrap:balance}
+.btn{display:inline-block;min-width:196px;margin:6px;padding:15px 26px;border-radius:14px;font-weight:800;font-size:18px;line-height:1.2;text-decoration:none;color:#2a1600;background:linear-gradient(#fff07a,#ffc21a 55%,#ff9a00);box-shadow:0 4px 0 #0b1030,inset 0 2px 0 rgba(255,255,255,.55)}
+.btn.off{color:#fff;background:linear-gradient(#5a6683,#3e4b63);box-shadow:0 4px 0 #0b1030,inset 0 2px 0 rgba(255,255,255,.18);cursor:default}.btn.off small{font-size:14px;font-weight:600;margin-left:9px;color:#cfd8ff}
+.btn:not(.off):hover{filter:brightness(1.07)}.btn:not(.off):active{transform:translateY(3px);box-shadow:0 1px 0 #0b1030}
+section{max-width:1120px;margin:0 auto;padding:110px 28px 0}
+h2{font-size:clamp(29px,4vw,46px);line-height:1.25;font-weight:800;color:var(--gold);text-wrap:balance;letter-spacing:-.01em}
+.row{display:grid;grid-template-columns:1fr 330px;gap:clamp(36px,8vw,110px);align-items:center;padding-top:110px}
+.row:nth-child(even){grid-template-columns:330px 1fr}.row:nth-child(even) .tx{order:2}
+.row p{margin-top:18px;color:var(--dim);max-width:27em}
+.ph{width:100%;border-radius:26px;border:2px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.gods{max-width:1240px;text-align:center}
+.gods p{margin:16px auto 0;color:var(--dim);max-width:32em;text-wrap:balance}
+.gg{display:grid;grid-template-columns:repeat(7,1fr);gap:22px 10px;margin-top:46px}
+.gg div{font-weight:700;font-size:16px}.gg img{width:100%;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent);filter:brightness(1.5)}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:0}
+.more h3{font-size:21px;margin:20px 0 4px;color:var(--gold)}.more p{font-size:15.5px;line-height:1.65;color:var(--dim)}
+.end{text-align:center;padding-bottom:90px}.end .get{margin-top:28px;padding:0}
+footer{border-top:1px solid rgba(255,255,255,.12);padding:30px 24px 44px;text-align:center;font-size:15px;color:var(--dim)}
+footer .docs a{margin:0 13px;display:inline-block;padding:8px 0}footer p{margin-top:4px}footer small{display:block;margin-top:10px;font-size:13.5px}
+@media(max-width:820px){
+.btn{min-width:252px}
+.hero{height:146vw;min-height:0}.hero .art{inset:auto auto 0 -33vw;width:166vw;max-width:none;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.logo{top:17vw;width:72vw}.ship{height:56vw;bottom:3vw}
+section{padding:76px 22px 0}.row,.row:nth-child(even){grid-template-columns:1fr;gap:28px;padding-top:76px;text-align:center}.row:nth-child(even) .tx{order:0}.row p{margin-inline:auto}.ph{max-width:290px;margin:0 auto}
+.gg{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 0}.gg div{width:25%;font-size:14px}
+.more{grid-template-columns:repeat(4,68vw);overflow-x:auto;margin-inline:-22px;padding:0 22px 14px;scroll-snap-type:x mandatory;scroll-padding:22px}.more>div{scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.ship{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<nav class="lang" aria-label="Language"><button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="ja">日本語</button></nav>
+<header class="hero"><picture><source media="(max-width:820px)" srcset="img/hero_s.webp"><img class="art" src="img/hero.webp" alt=""></picture><h1><img class="logo" data-i="logo" alt=""></h1><img class="ship" src="img/ship.webp" alt=""></header>
+<main><div class="get"><p data-t="lead"></p><span class="b"></span></div>
+<section style="padding-top:0" id="f"></section>
+<section class="gods"><h2 data-t="gh"></h2><p data-t="gp"></p><div class="gg"></div></section>
+<section><div class="more"></div></section>
+<section class="end"><h2 data-t="eh"></h2><div class="get"><span class="b"></span></div></section></main>
+<footer><nav class="docs"><a data-t="pv" href="privacy.html"></a><a data-t="rf" href="refund.html"></a><a data-t="dl" href="delete.html"></a></nav><p><span data-t="ct"></span> <a class="mail" href="mailto:jungames0519@gmail.com">jungames0519@gmail.com</a></p><small data-t="pay"></small><small>© AraGames</small></footer>
+<script>
+const PLAY=false; // 구글 플레이 스토어 주소가 열리면 true = 누르면 열리는 금색 버튼 (12-27 지금은 404 라서 회색 '출시 예정')
+const T={
+ko:{soon:'출시 예정',title:'우주 수호자: 신들과의 전쟁',lead:'시간의 신 크로노스의 저주로 14명의 신이 어둠에 물들었습니다. 300년 뒤, 단 한 척의 수호선이 깨어납니다.',
+f:[['hec_3','무기 둘을 합쳐 새로운 무기로','유도탄, 레이저, 저격총, 운석까지 10가지 보조 무기. 둘을 합치면 블랙홀, 위성 레이저 같은 13가지 합체 무기가 깨어납니다. 마지막 힘 ‘종결’은 화면을 가득 채운 적을 한 번에 날려 버립니다.'],
+['card','고를 때마다 달라지는 전투','200가지가 넘는 증강 중에서 나만의 조합을 만드세요. 번개를 이을지, 독을 퍼뜨릴지, 치명타에 모든 것을 걸지는 당신의 선택입니다.'],
+['are_3','신에게 맞서는 단 한 척','행성마다 저주에 걸린 신이 앞을 막습니다. 싸워 이겨서 신들을 되돌리세요.']],
+gh:'어둠에 물든 14명의 신',gp:'모두 깨면 더 강해진 평행 우주와 심연이 열립니다.',
+g:['가이아','아르테미스','판','헤파이스토스','헤카테','디오니소스','닉스','아폴론','데메테르','보레아스','아레스','아테나','아프로디테','포세이돈'],
+m:[['map','14개 행성','행성을 하나씩 되찾으며 심연까지 나아가세요.'],['gear','장비','모으고, 합성하고, 강화해 고대 장비를 완성하세요.'],['dun','은하 던전','은하마다 다른 규칙 속에서 유물을 얻으세요.'],['mine','달 광산','보름달이 뜨면 희귀한 소행성이 더 많이 나타납니다.']],
+eh:'지금 수호선에 올라 우주를 지켜 주세요',pv:'개인정보 처리방침',rf:'환불 안내',dl:'계정 삭제',ct:'문의',pay:'무료로 즐길 수 있으며 유료 상품, 확률형 아이템, 광고가 있습니다.'},
+en:{soon:'Coming soon',title:"Guardian of Planet: Gods' War",lead:'The curse of Kronos, god of time, has drowned fourteen gods in darkness. 300 years later, one last Guardian Ship awakens.',
+f:[['hec_3','Fuse two weapons into one','Ten side weapons, from homing missiles and lasers to snipers and meteors. Combine two of them to awaken 13 fusion weapons such as black holes and satellite lasers. Then unleash an Ultimate and clear the whole screen.'],
+['card','Every choice changes the fight','Build your own style from more than 200 perks. Chain lightning, spread poison, or bet everything on critical hits.'],
+['are_3','One lone ship against the gods','On every planet, a cursed god stands in your way. Win the fight to bring them back.']],
+gh:'Fourteen gods lost to darkness',gp:'Clear every planet to open the Parallel Universe and the Abyss.',
+g:['Gaia','Artemis','Pan','Hephaestus','Hecate','Dionysus','Nyx','Apollo','Demeter','Boreas','Ares','Athena','Aphrodite','Poseidon'],
+m:[['map','14 planets','Win back planet after planet, all the way to the Abyss.'],['gear','Equipment','Collect, merge and upgrade until you hold Ancient gear.'],['dun','Galaxy dungeons','Every galaxy has its own rules, and its own relics.'],['mine','Moon Mine','Rare asteroids appear more often under a full moon.']],
+eh:'Board your ship and defend the universe',pv:'Privacy policy',rf:'Refunds',dl:'Delete account',ct:'Contact',pay:'Free to play. Includes in-app purchases, random items and ads.'},
+ja:{soon:'近日公開',title:'宇宙の守護者：神々との戦い',lead:'時の神クロノスの呪いで、14柱の神が闇に染まりました。300年後、ただ一隻の守護船が目覚めます。',
+f:[['hec_3','2つの武器を、新しい武器へ','誘導弾、レーザー、狙撃銃、隕石など10種類の補助武器。2つを合体させると、ブラックホールや衛星レーザーなど13種類の合体武器が目覚めます。最後の力「究極」で、画面を埋めつくす敵を一掃しよう。'],
+['card','選ぶたびに変わる戦い','200種類を超える増強から、自分だけの組み合わせを作ろう。稲妻をつなぐか、毒を広げるか、クリティカルにすべてをかけるかはあなた次第です。'],
+['are_3','神に挑む、ただ一隻','惑星ごとに、呪われた神が立ちはだかります。戦いに勝って神々を元に戻そう。']],
+gh:'闇に染まった14柱の神',gp:'すべてクリアすると、さらに強力な平行宇宙と深淵が開きます。',
+g:['ガイア','アルテミス','パン','ヘパイストス','ヘカテ','ディオニュソス','ニュクス','アポロン','デメテル','ボレアス','アレス','アテナ','アフロディーテ','ポセイドン'],
+m:[['map','14の惑星','惑星をひとつずつ取り戻し、深淵まで進もう。'],['gear','装備','集めて、合成して、強化して、古代装備を完成させよう。'],['dun','銀河ダンジョン','銀河ごとに違うルールの中で、遺物を手に入れよう。'],['mine','月の鉱山','満月の夜は、珍しい小惑星が多く現れます。']],
+eh:'守護船に乗り、宇宙を守ってください',pv:'プライバシーポリシー',rf:'返金について',dl:'アカウント削除',ct:'お問い合わせ',pay:'基本プレイ無料です。アプリ内課金、ランダム型アイテム、広告があります。'}};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+function set(l){const t=T[l];document.documentElement.lang=l;document.title=t.title;
+$$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);const lg=$('.logo');lg.src=`img/logo_${l}.webp`;lg.alt=t.title;
+$('#f').innerHTML=t.f.map(x=>`<div class="row"><div class="tx"><h2>${x[1]}</h2><p>${x[2]}</p></div><img class="ph" loading="lazy" width="660" height="1434" style="height:auto" src="img/${x[0]}_${l}.webp" alt="${x[1]}"></div>`).join('');
+$('.gg').innerHTML=t.g.map((n,i)=>`<div><img loading="lazy" width="600" height="465" style="height:auto" src="img/god_${i}.webp" alt="">${n}</div>`).join('');
+$('.more').innerHTML=t.m.map(x=>`<div><img class="ph" loading="lazy" width="660" height="1434" style="height:auto" src="img/${x[0]}_${l}.webp" alt="${x[1]}"><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
+$$('.b').forEach(e=>e.innerHTML=`<a class="btn" href="https://apps.apple.com/app/id6483863042">App Store</a>`+(PLAY?`<a class="btn" href="https://play.google.com/store/apps/details?id=com.aragames.guardianofplanet&hl=${l}">Google Play</a>`:`<span class="btn off">Google Play<small>${t.soon}</small></span>`));
+$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));$$('.docs a').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+'?l='+l)}
+$$('.lang button').forEach(b=>b.onclick=()=>{set(b.dataset.l);history.replaceState(0,'','?l='+b.dataset.l)});
+const q=new URLSearchParams(location.search).get('l'),n=(navigator.language||'').slice(0,2);set(T[q]?q:T[n]?n:'en');
+</script></body></html>
